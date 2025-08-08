@@ -1,0 +1,15 @@
+{
+  "manifest_version": 3,
+  "name": "Spotify Link to App",
+  "version": "1.0",
+  "description": "Automatically opens Spotify web links in the desktop app.",
+  "permissions": ["scripting"],
+  "host_permissions": ["https://open.spotify.com/*"],
+  "content_scripts": [
+    {
+      "matches": ["https://open.spotify.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_start"
+    }
+  ]
+}
