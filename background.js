@@ -1,10 +1,15 @@
 chrome.runtime.onMessage.addListener((message, sender) => {
   if (message.action === "openSpotify") {
     chrome.storage.local.get("spotifyPermissionGranted", (data) => {
+      const firstRun = !data.spotifyPermissionGranted;
 
-        chrome.tabs.update(sender.tab.id, { url: message.spotifyUri });
+      const redirectUrl = chrome.runtime.getURL(
+        `redirect.html?uri=${encodeURIComponent(message.spotifyUri)}`
+      );
 
-      if (data.spotifyPermissionGranted) {
+      chrome.tabs.update(sender.tab.id, { url: redirectUrl });
+
+      if (!firstRun) {
         setTimeout(() => {
           chrome.tabs.remove(sender.tab.id);
         }, 500);
