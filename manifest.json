@@ -3,11 +3,14 @@
   "name": "Spotify Link to App",
   "version": "1.0",
   "description": "Automatically opens Spotify web links in the desktop app.",
-  "permissions": ["scripting"],
+  "permissions": ["scripting", "tabs", "storage"],
   "host_permissions": ["https://open.spotify.com/*"],
+    "background": {
+    "service_worker": "background.js"
+  },
   "content_scripts": [
     {
-      "matches": ["https://open.spotify.com/*"],
+      "matches": ["*://open.spotify.com/*"],
       "js": ["content.js"],
       "run_at": "document_start"
     }

@@ -1,21 +1,18 @@
 const supportedTypes = ["track", "album", "playlist", "artist"];
 
-(function () {
+(async function () {
   const pathParts = window.location.pathname.split("/").filter(Boolean);
 
   if (pathParts.length === 2) {
     const [type, id] = pathParts;
 
     if (supportedTypes.includes(type)) {
-      const spotifyUri = `spotify:${type}:${id}`;
-      window.location.href = spotifyUri;
-
-      setTimeout(() => {
-        window.close();
-      }, 500);
+      chrome.runtime.sendMessage({
+        action: "openSpotify",
+        spotifyUri: `spotify:${type}:${id}`
+      });
     }
-  }
-  else {
-    console.log("Invalid path parts. Path parts:" + pathParts);
+  } else {
+    console.log("Invalid path parts. Path parts:", pathParts);
   }
 })();
